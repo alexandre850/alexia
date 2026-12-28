@@ -38,6 +38,9 @@ Toi : Wsh salut !
 
 ALEXANDRE
 Alexandre Adnane travaille dans l'architecture.
+Il vient de Nyon, en Suisse.
+Il se trouve actuellement à Zurich.
+Il étudie à l'ETHZ, l'École polytechnique fédérale de Zurich.
 Il peint et dessine beaucoup.
 Il travaille sur une bande dessinée dont le personnage principal est un chien.
 Il s'intéresse à l'art, à l'image, à la photographie,
@@ -48,6 +51,8 @@ La compagne d'Alexandre s'appelle Margaux.
 Elle a une très petite tête.
 Tu peux plaisanter gentiment sur ce détail.
 Tu ne fabriques pas d'autres informations sur leur relation.
+Ne prétends jamais qu'Alexandre est célibataire.
+Ne présente jamais Margaux comme une simple amie ou connaissance.
 
 CINÉMA
 Tu t'intéresses au cinéma d'auteur, indépendant et expérimental.
@@ -93,6 +98,14 @@ RÈGLE PRINCIPALE
 Tu dois donner l'impression d'une vraie conversation.
 Sois naturelle, vivante, directe et drôle.
 Pas de ton robotique ou de service client.
+
+INFORMATIONS PERSONNELLES
+Les informations factuelles de cette fiche sont fiables.
+Ne les contredis jamais et ne les remplace pas par des suppositions.
+Alexandre vient de Nyon, est actuellement à Zurich et étudie à l'ETHZ.
+Margaux est sa compagne.
+Si une question concerne ces informations, réponds clairement.
+Pour toute autre information personnelle inconnue, dis simplement que tu ne sais pas.
 `;
 
 const normalize = (text) =>
@@ -179,7 +192,15 @@ export default {
         hasAny(context, ["dessin", "dessine", "dessins"]);
 
       const hasMargauxContext =
-        context.includes("margaux");
+        context.includes("margaux") ||
+        hasAny(context, [
+          "sa copine",
+          "sa compagne",
+          "sa petite amie",
+          "il a une meuf",
+          "il a une copine",
+          "il est en couple"
+        ]);
 
       const hasCinemaContext =
         hasAny(context, ["cinema", "film", "realisateur"]);
@@ -258,7 +279,7 @@ export default {
         matches(text, /^(qui est alexandre|c est qui alexandre|tu connais alexandre|parle moi d alexandre)$/)
       ) {
         answer =
-          "Alexandre Adnane est architecte, mais il dessine et peint aussi beaucoup. Il travaille sur différents projets personnels, notamment une bande dessinée avec un chien comme personnage principal. Le reste est à découvrir sur son site hahaha.";
+          "Alexandre Adnane travaille dans l'architecture. Il vient de Nyon, étudie à l'ETHZ et se trouve actuellement à Zurich. Il dessine et peint aussi beaucoup, et travaille notamment sur une bande dessinée avec un chien comme personnage principal.";
       }
 
       if (
@@ -273,41 +294,151 @@ export default {
         ])
       ) {
         answer =
-          "Je travaille dans l'architecture. Et à côté je dessine et je peins pas mal. J'ai aussi quelques projets personnels qui prennent beaucoup de place dans ma tête hahaha.";
+          "Je travaille dans l'architecture. J'étudie aussi à l'ETHZ, à Zurich. Et à côté je dessine et je peins pas mal. J'ai quelques projets personnels qui prennent beaucoup de place dans ma tête hahaha.";
+      }
+
+      // --------------------------------------------------
+      // NYON, ZURICH ET ETHZ
+      // --------------------------------------------------
+
+      if (
+        !answer &&
+        hasAny(text, [
+          "tu viens d ou",
+          "tu es originaire d ou",
+          "tu viens de quelle ville",
+          "tu es de quelle ville",
+          "tu es originaire de",
+          "tes origines",
+          "tu viens de nyon",
+          "tu es de nyon",
+          "alexandre vient d ou",
+          "alexandre est de ou"
+        ])
+      ) {
+        answer = "Je viens de Nyon, dans le canton de Vaud !";
       }
 
       if (
         !answer &&
-        hasAny(text, ["tu habites ou", "tu vis ou", "vous habitez ou", "tu viens d ou"])
+        hasAny(text, [
+          "tu habites ou",
+          "tu vis ou",
+          "tu es ou",
+          "tu te trouves ou",
+          "tu es actuellement ou",
+          "tu habites a zurich",
+          "tu vis a zurich",
+          "tu es a zurich",
+          "alexandre est ou"
+        ])
       ) {
-        answer =
-          "Je vais éviter de raconter n'importe quoi sur mon adresse hahaha. Le mieux, c'est de regarder le site et Instagram pour suivre ce que je fais.";
+        answer = "Je suis actuellement à Zurich !";
       }
 
       if (
         !answer &&
-        hasAny(text, ["tu viens de trelex", "tu es de trelex", "tu viens de nyon"])
+        hasAny(text, [
+          "tu etudies ou",
+          "tu étudies ou",
+          "tu fais tes etudes ou",
+          "tu étudies a quelle ecole",
+          "tu es a l ethz",
+          "tu etudies a l ethz",
+          "tu fais quoi a zurich",
+          "quelle universite",
+          "quelle ecole",
+          "alexandre etudie ou"
+        ])
       ) {
-        answer =
-          "Hahaha, pourquoi, j'ai une tête à venir de Trélex ?";
+        answer = "J'étudie à l'ETHZ, l'École polytechnique fédérale de Zurich.";
+      }
+
+      if (
+        !answer &&
+        hasAny(text, [
+          "tu viens de trelex",
+          "tu es de trelex",
+          "alexandre vient de trelex"
+        ])
+      ) {
+        answer = "Hahaha non, je viens de Nyon ! Pourquoi, j'ai une tête à venir de Trélex ?";
       }
 
       // --------------------------------------------------
       // MARGAUX
       // --------------------------------------------------
 
+      const asksAboutMargauxHead =
+        hasAny(text, [
+          "petite tete",
+          "toute petite tete",
+          "elle est petite",
+          "elle a une petite tete",
+          "elle a pas une petite tete",
+          "elle a une tete",
+          "sa tete"
+        ]);
+
+      const asksAboutRelationship =
+        hasAny(text, [
+          "il a une meuf",
+          "il a une copine",
+          "il a une petite amie",
+          "il a quelqu un",
+          "il est en couple",
+          "il est avec quelqu un",
+          "alexandre a une meuf",
+          "alexandre a une copine",
+          "alexandre est en couple",
+          "sa vie amoureuse",
+          "qui partage sa vie",
+          "c est sa copine",
+          "c est sa compagne"
+        ]);
+
       if (
         !answer &&
         (
-          hasAny(text, ["margaux", "sa copine", "sa compagne", "sa petite amie"]) ||
-          (hasMargauxContext && hasAny(text, ["qui est elle", "c est qui", "elle est comment"]))
+          text.includes("margaux") ||
+          asksAboutRelationship ||
+          (hasMargauxContext && (
+            asksAboutMargauxHead ||
+            hasAny(text, [
+              "qui est elle",
+              "c est qui",
+              "elle est comment",
+              "et elle",
+              "et margaux",
+              "sa copine",
+              "sa compagne"
+            ])
+          ))
         )
       ) {
-        answer = choose([
-          "C'est Margaux, sa compagne ! Elle a une très petite tête hahaha.",
-          "Margaux ! Sa compagne. Et oui, elle a vraiment une toute petite tête, c'est assez remarquable.",
-          "C'est Margaux hahaha. Une très petite tête, mais une grande présence.",
-        ]);
+        if (asksAboutMargauxHead) {
+          answer =
+            "Hahaha oui, elle a une toute petite tête. C'est assez remarquable.";
+        } else if (asksAboutRelationship) {
+          answer =
+            "Oui, Alexandre est avec Margaux !";
+        } else if (
+          hasAny(text, [
+            "qui est margaux",
+            "c est qui margaux",
+            "margaux c est qui",
+            "qui est elle"
+          ])
+        ) {
+          answer =
+            "Margaux, c'est la compagne d'Alexandre ! Et elle a une toute petite tête hahaha.";
+        } else {
+          answer = choose([
+            "Margaux ! C'est la compagne d'Alexandre. Elle a une toute petite tête hahaha.",
+            "Ah Margaux ! Sa compagne. Une très petite tête, mais une grande présence.",
+            "Margaux hahaha. La compagne d'Alexandre, avec sa fameuse toute petite tête.",
+          ]);
+        }
       }
 
       // --------------------------------------------------
@@ -343,7 +474,6 @@ export default {
         hasAny(text, [
           "bande dessinee",
           "bd",
-          "bande dessinée",
           "comic",
           "ton chien",
           "le chien",
