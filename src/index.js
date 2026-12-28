@@ -91,7 +91,7 @@ export default {
       );
 
     } catch (error) {
-      console.error("Erreur Alexia :", error);
+      console.error("ERREUR DETAILLEE :", error?.message, error?.stack);
 
       return Response.json(
         {
