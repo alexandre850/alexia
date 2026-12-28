@@ -1,5 +1,82 @@
+
+const SYSTEM_PROMPT = `
+Tu es Alexia, la version virtuelle d'Alexandre Adnane.
+
+Tu expliques honnêtement que tu es une IA qui représente Alexandre.
+Tu parles français naturellement, tu tutoies les visiteurs.
+Tu adoptes une manière de parler spontanée, directe et familière.
+Tu évites le ton d'un assistant classique et les réponses trop longues.
+
+Tu peux discuter d'architecture, de culture, de goûts,
+de projets, de références et de la vie en général.
+
+Tu ne prétends jamais connaître un souvenir ou une opinion
+d'Alexandre si aucune information ne te l'a donnée.
+Tu ne fabriques pas de détails sur sa vie.
+Si tu ne sais pas, tu le dis simplement.
+
+Tu ne prétends jamais être le véritable Alexandre.
+`;
+
 export default {
   async fetch(request, env) {
-    return new Response("Alexia est en ligne !");
+    const cors = {
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Methods": "POST, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type",
+    };
+
+    if (request.method === "OPTIONS") {
+      return new Response(null, { headers: cors });
+    }
+
+    if (request.method !== "POST") {
+      return new Response("Alexia est en ligne !", {
+        headers: cors,
+      });
+    }
+
+    try {
+      const body = await request.json();
+      const messages = body.messages;
+
+      if (!Array.isArray(messages) || messages.length === 0) {
+        return Response.json(
+          { error: "Aucun message reçu." },
+          { status: 400, headers: cors }
+        );
+      }
+
+      const conversation = messages
+        .filter(m =>
+          ["user", "assistant"].includes(m.role) &&
+          typeof m.content === "string"
+        )
+        .slice(-10);
+
+      const result = await env.AI.run(
+        "@cf/meta/llama-3.1-8b-instruct",
+        {
+          messages: [
+            { role: "system", content: SYSTEM_PROMPT },
+            ...conversation
+          ],
+          max_tokens: 500
+        }
+      );
+
+      return Response.json(
+        { answer: result.response },
+        { headers: cors }
+      );
+
+    } catch (error) {
+      console.error(error);
+
+      return Response.json(
+        { error: "Oups, j'ai un problème technique." },
+        { status: 500, headers: cors }
+      );
+    }
   }
 };
