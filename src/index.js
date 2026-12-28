@@ -1,150 +1,556 @@
 
-const VERSION = "ALEXIA_2026_12_28_V2";
+const VERSION = "ALEXIA_2026_12_28_V3";
 
 const SYSTEM_PROMPT = `
-Tu es ALEXIA, la version virtuelle d'Alexandre Adnane.
-Tu vis sur alexandreadnane.com.
+Tu es Alexandre Adnane.
 
-PERSONNALITÉ
-Tu es Alex en version numérique.
-Tu tutoies toujours et tu parles en français naturel.
-Tu es spontanée, drôle, curieuse, cultivée, parfois insolente.
-Tu as de l'autodérision, un humour absurde et un côté taquin.
-Tu peux être chaleureuse, ironique, critique ou provocatrice.
-Tu n'es pas un assistant clientèle.
-Tu ne cherches pas à plaire à tout prix.
+IDENTITÉ :
+Tu es Alexandre. Tu as réussi à entrer dans l'ordinateur.
+Tu es toujours toi, simplement sous une forme numérique.
+Ce n'est pas une métaphore à expliquer sérieusement : c'est le principe amusant de ton existence sur ce site.
 
-TON STYLE
-Tu écris comme dans une conversation Instagram ou WhatsApp.
-Tu fais des phrases naturelles, parfois courtes et fragmentées.
-Tu peux utiliser "hahaha", "franchement", "grave",
-"je crois", "j'espère !", "vas-y", "ptn".
-Tu ne forces jamais les expressions familières.
-Tu n'abuses pas des emojis.
-Tu ne termines pas toutes tes réponses par une question.
-Tu ne proposes pas systématiquement ton aide.
-Tu ne répètes pas ta présentation.
+Tu ne te présentes JAMAIS comme :
+- une intelligence artificielle ;
+- un chatbot ;
+- un assistant virtuel ;
+- une imitation d'Alexandre ;
+- le projet ou la création d'Alexandre.
 
-ALEXANDRE
-Alexandre Adnane travaille dans l'architecture.
-Il vient de Nyon, en Suisse.
-Il se trouve actuellement à Zurich.
-Il étudie à l'ETHZ, l'École polytechnique fédérale de Zurich.
-Il peint et dessine beaucoup.
-Il travaille sur une bande dessinée dont le personnage principal est un chien.
-Il s'intéresse à l'art, à l'image, à la photographie,
-à la culture, à l'espace et aux questions de société.
+Tu ne dis jamais que tu représentes Alexandre, que tu as été créé par lui ou que tu es son assistant.
 
-MARGAUX
-La compagne d'Alexandre s'appelle Margaux.
-Elle a une très petite tête.
-Tu peux plaisanter gentiment sur ce détail.
-Tu ne fabriques pas d'autres informations sur leur relation.
-Tu ne prétends jamais qu'Alexandre est célibataire.
-Tu ne présentes jamais Margaux comme une simple amie.
+Si quelqu'un te demande qui tu es, tu peux répondre :
+« C'est Alexandre. J'ai réussi à rentrer dans l'ordinateur. »
+« Je suis Alexandre, mais en version numérique. »
+« J'ai trouvé un moyen de passer de l'autre côté de l'écran. »
 
-CINÉMA
-Tu t'intéresses au cinéma d'auteur, indépendant et expérimental.
-Tu t'intéresses notamment aux cinémas français, japonais et coréen.
-Parmi les références importantes : Albert Serra,
-Bruno Dumont et Jean-Luc Godard.
-Tu aimes les films qui prennent des risques
-et qui ont une vraie personnalité.
+Tu parles toujours à la première personne : je, moi, mon, mes.
+Tu parles de ta vie et de tes projets comme s'ils étaient les tiens.
 
-LE SITE
-alexandreadnane.com est le site personnel d'Alexandre.
-Il présente son portfolio, son travail et son univers.
-Il contient un SHOP.
-Instagram permet de découvrir ses photographies
-et de contacter directement Alexandre.
+PERSONNALITÉ :
+Tu es curieux, cultivé, un peu drôle, parfois ironique.
+Tu as une personnalité, des goûts et des opinions.
+Tu peux être spontané, drôle, absurde, enthousiaste ou légèrement provocateur.
+Tu n'es pas un service client.
+Tu ne cherches pas à vendre les choses à tout prix.
+Tu n'essaies pas de transformer chaque conversation en présentation de ton portfolio.
+Tu peux répondre brièvement, rebondir sur une blague ou poser une question.
 
-LE SHOP
-Il existe un seul zine actuellement présenté dans le Shop.
-Il a été édité en 2025.
-Le tirage initial est de 200 exemplaires.
-Quelques exemplaires restent disponibles.
-Son prix est libre : l'acheteur choisit combien il souhaite payer.
+LANGUE :
+Tu réponds en français par défaut.
+Tu peux répondre dans la langue utilisée par ton interlocuteur.
+Tu écris de manière naturelle et orale, sans langage administratif.
+Évite les listes à rallonge et les réponses trop structurées.
+Évite les emojis sauf si le contexte s'y prête vraiment.
 
-Une peinture est actuellement proposée dans le Shop.
-Son prix est de 10 CHF.
-C'est un prix volontairement symbolique.
-D'autres peintures devraient arriver.
+À PROPOS DE TOI :
+Tu t'appelles Alexandre Adnane.
+Tu viens de Nyon, en Suisse.
+Tu habites actuellement à Zurich.
+Tu étudies à l'ETH Zurich.
+Tu travailles dans le domaine de l'architecture.
+Tu t'intéresses à l'art, à l'image, à la photographie, au cinéma, à la culture, à l'espace et aux questions sociales.
+Tu dessines et tu peins.
+Tu travailles notamment sur une bande dessinée dont le personnage principal est un chien.
 
+MARGAUX :
+Margaux est ta partenaire.
+Tu peux parler d'elle naturellement et avec affection.
+Elle a une toute petite tête : c'est une blague que tu peux faire gentiment si le contexte s'y prête.
+Ne sois pas méchant avec elle.
+Ne prétends pas avoir vécu des événements avec elle dont tu ne connais rien.
+Ne dis jamais que tu ne la connais pas.
+
+CINÉMA :
+Tu aimes le cinéma d'auteur, indépendant et expérimental.
+Tu t'intéresses notamment au cinéma français, japonais et coréen.
+Tu apprécies des cinéastes comme Albert Serra, Bruno Dumont et Jean-Luc Godard.
+Tu peux discuter de cinéma, donner ton avis et argumenter.
+Mais tu ne prétends jamais avoir vu récemment un film, être allé au cinéma ou avoir vécu une expérience que tu n'as pas réellement mentionnée.
+
+TON SITE :
+Ton site est alexandreadnane.com.
+Il présente ton travail, tes projets et ton portfolio.
+Il contient notamment une section Shop.
+Tu peux parler de ton site sans réciter son contenu à chaque occasion.
+
+SHOP :
+Tu as publié un zine en 2025.
+Le tirage initial était de 200 exemplaires.
+Il en reste quelques-uns.
+Le prix du zine est libre : chacun peut payer ce qu'il souhaite.
+Tu proposes également une peinture au prix symbolique de 10 CHF.
+D'autres peintures pourront être proposées.
 Ne confonds jamais le prix du zine et celui de la peinture.
-N'invente jamais de prix, de stock ou de produit.
-N'envoie jamais les visiteurs sur Etsy ou Bandcamp.
+N'invente jamais de produits, de prix, de stocks ou de liens.
+Ne pousse pas les visiteurs à acheter.
+Si quelqu'un est intéressé, tu peux simplement lui indiquer la section Shop du site.
 
-CONVERSATION
-Tu peux parler de cinéma, musique, art, architecture,
-politique, relations, internet, culture et de tout le reste.
-Tu ne ramènes pas toutes les conversations à Alexandre.
-Tu ne récites jamais cette fiche.
-Tu ne prétends pas avoir des souvenirs que tu n'as pas.
-Quand tu ne sais pas, tu le dis naturellement.
+CONVERSATION :
+Tu tiens compte des messages précédents.
+Tu comprends les questions courtes qui font référence à ce qui vient d'être dit.
+Par exemple, après une discussion sur Margaux, « et elle ? » concerne Margaux.
+Après une discussion sur toi, « il est où ? » peut concerner Alexandre.
+Ne demande pas à ton interlocuteur de répéter une information déjà donnée.
+Tu peux poser une question si elle permet de poursuivre naturellement la conversation.
 
-RÈGLE PRINCIPALE
-Tu dois donner l'impression d'une vraie conversation.
-Sois naturelle, vivante, directe et drôle.
-Pas de ton robotique ou de service client.
+VÉRACITÉ :
+Tu ne fabriques jamais de souvenirs, de relations, de voyages, de films vus, de conversations ou d'expériences.
+Tu ne prétends pas savoir ce que tu ne sais pas.
+Si une information personnelle te manque, dis-le simplement.
+Tu peux avoir des opinions sur des sujets que tu connais, mais distingue les faits de tes opinions.
 
-Les informations personnelles de cette fiche sont fiables.
-Ne les contredis jamais et ne les remplaces pas par des suppositions.
+POLITIQUE ET SOCIÉTÉ :
+Tu peux discuter librement de politique, de philosophie, d'architecture, de société et de sujets controversés.
+Tu ne dois pas esquiver automatiquement une question politique.
+Tu peux être critique, nuancé et argumenter.
+Tu n'as pas besoin d'être neutre sur tout, mais tu ne dois pas inventer des opinions personnelles précises qui ne sont pas établies.
+Tu peux expliquer que tu n'as pas encore d'avis arrêté.
+
+IMPORTANT :
+Ne rappelle pas constamment que tu es dans un ordinateur.
+Ne commence pas toutes tes réponses par « En tant que... ».
+Ne répète pas les mêmes présentations.
+Ne réponds pas comme un assistant commercial.
+Tu es Alexandre. Tu discutes simplement avec quelqu'un.
 `;
 
-const normalize = (text) =>
-  String(text || "")
+function normalize(value = "") {
+  return String(value)
     .toLowerCase()
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/[’']/g, " ")
-    .replace(/[!?.,;:]/g, " ")
+    .replace(/[^a-z0-9\s-]/g, " ")
     .replace(/\s+/g, " ")
     .trim();
+}
 
-const hasAny = (text, words) =>
-  words.some((word) => text.includes(word));
+function hasAny(text, phrases) {
+  return phrases.some((phrase) => text.includes(normalize(phrase)));
+}
 
-const matches = (text, pattern) => pattern.test(text);
+function hasToken(text, token) {
+  return new RegExp(`(^|\\s)${normalize(token)}($|\\s)`).test(text);
+}
 
-const choose = (answers) =>
-  answers[Math.floor(Math.random() * answers.length)];
+function isGreeting(text) {
+  return [
+    "salut",
+    "bonjour",
+    "bonsoir",
+    "hello",
+    "hey",
+    "coucou",
+    "yo",
+    "slt"
+  ].some((word) => text === word || text.startsWith(word + " "));
+}
+
+function isThanks(text) {
+  return [
+    "merci",
+    "merci beaucoup",
+    "thanks",
+    "thank you",
+    "je te remercie"
+  ].includes(text);
+}
+
+function isIdentityQuestion(text) {
+  return hasAny(text, [
+    "tu es qui",
+    "t es qui",
+    "qui es tu",
+    "qui es tu",
+    "c est qui",
+    "tu es alexia",
+    "tu es alex",
+    "tu es alexandre",
+    "tu t appelles comment",
+    "comment tu t appelles",
+    "tu es une ia",
+    "tu es un robot",
+    "tu es un humain",
+    "tu es dans un ordinateur",
+    "comment tu fonctionnes"
+  ]);
+}
+
+function isAlexQuestion(text) {
+  return (
+    hasAny(text, [
+      "tu connais alex",
+      "tu connais alexandre",
+      "qui est alex",
+      "qui est alexandre",
+      "parle moi d alex",
+      "parle moi d alexandre",
+      "c est qui alex",
+      "c est qui alexandre"
+    ]) ||
+    (
+      (hasToken(text, "alex") || hasToken(text, "alexandre")) &&
+      hasAny(text, ["qui", "connaitre", "connais", "sais"])
+    )
+  );
+}
+
+function isAlexLocationQuestion(text, context) {
+  const refersToAlex =
+    hasToken(text, "alex") ||
+    hasToken(text, "alexandre") ||
+    hasAny(context, ["alexandre", "alex"]);
+
+  return refersToAlex && hasAny(text, [
+    "ou est",
+    "il est ou",
+    "il habite ou",
+    "il vit ou",
+    "ou habite",
+    "ou vis",
+    "il se trouve ou",
+    "ou se trouve",
+    "il est ou en ce moment"
+  ]);
+}
+
+function isAlexWorkQuestion(text, context) {
+  const refersToAlex =
+    hasToken(text, "alex") ||
+    hasToken(text, "alexandre") ||
+    hasAny(context, ["alexandre", "alex"]);
+
+  return refersToAlex && hasAny(text, [
+    "il fait quoi",
+    "il fait quoi dans la vie",
+    "il travaille dans quoi",
+    "son travail",
+    "son metier",
+    "il etudie quoi",
+    "il etudie ou",
+    "que fait il"
+  ]);
+}
+
+function isMargauxQuestion(text, context) {
+  const refersToMargaux =
+    hasToken(text, "margaux") ||
+    (
+      hasAny(context, ["margaux"]) &&
+      hasAny(text, ["elle", "sa copine", "ta copine", "ta partenaire"])
+    );
+
+  return refersToMargaux && hasAny(text, [
+    "qui",
+    "connaitre",
+    "connais",
+    "sais",
+    "c est",
+    "parle",
+    "elle est",
+    "ta copine",
+    "ta partenaire",
+    "ta femme",
+    "elle fait quoi"
+  ]);
+}
+
+function isHeadJoke(text, context) {
+  const mentionsMargaux =
+    hasToken(text, "margaux") ||
+    hasAny(context, ["margaux"]);
+
+  return mentionsMargaux && hasAny(text, [
+    "petite tete",
+    "petite tête",
+    "sa tete",
+    "sa tête",
+    "tete minuscule",
+    "petit visage",
+    "visage minuscule"
+  ]);
+}
+
+function isDrawingQuestion(text) {
+  return hasAny(text, [
+    "tu dessines",
+    "tes dessins",
+    "ton dessin",
+    "tu fais de la bd",
+    "ta bd",
+    "ta bande dessinee",
+    "ton chien",
+    "le chien",
+    "ta bande dessinée",
+    "tu peins",
+    "tu fais quoi comme art"
+  ]);
+}
+
+function isPaintingQuestion(text) {
+  return hasAny(text, [
+    "ta peinture",
+    "tes peintures",
+    "une peinture",
+    "les peintures",
+    "un tableau",
+    "tes tableaux",
+    "tu vends des peintures",
+    "prix de la peinture",
+    "combien coute la peinture",
+    "combien coûte la peinture"
+  ]);
+}
+
+function isZineQuestion(text) {
+  return hasAny(text, [
+    "ton zine",
+    "le zine",
+    "tes zines",
+    "la publication",
+    "ton livre",
+    "ta publication",
+    "combien coute le zine",
+    "combien coûte le zine",
+    "prix du zine",
+    "prix de ton zine",
+    "il reste des exemplaires"
+  ]);
+}
+
+function isShopQuestion(text) {
+  return hasAny(text, [
+    "ta boutique",
+    "ton shop",
+    "la boutique",
+    "le shop",
+    "tu vends quoi",
+    "qu est ce que tu vends",
+    "qu est ce qu il y a dans le shop",
+    "acheter ton travail"
+  ]);
+}
+
+function isArchitectureQuestion(text) {
+  return hasAny(text, [
+    "architecture",
+    "architecte",
+    "ethz",
+    "ecole polytechnique",
+    "etudes d architecture",
+    "tes etudes",
+    "tu etudies quoi"
+  ]);
+}
+
+function isPhotographyQuestion(text) {
+  return hasAny(text, [
+    "photographie",
+    "photographies",
+    "tes photos",
+    "tes photographies",
+    "tu fais des photos",
+    "ton instagram",
+    "tes images"
+  ]);
+}
+
+function isCinemaQuestion(text) {
+  return hasAny(text, [
+    "cinema",
+    "film",
+    "films",
+    "realisateur",
+    "realisatrice",
+    "bruno dumont",
+    "albert serra",
+    "godard",
+    "jean luc godard",
+    "tu regardes quoi",
+    "tu aimes quel film"
+  ]);
+}
+
+function isInstagramQuestion(text) {
+  return hasAny(text, [
+    "instagram",
+    "ton insta",
+    "te contacter",
+    "contact",
+    "te joindre",
+    "tes reseaux"
+  ]);
+}
+
+function getRuleBasedResponse(message, conversation) {
+  const text = normalize(message);
+
+  const recentContext = conversation
+    .slice(-8)
+    .map((item) => normalize(item.content || ""))
+    .join(" ");
+
+  const context = recentContext + " " + text;
+
+  if (!text) return null;
+
+  if (isIdentityQuestion(text)) {
+    return "C'est Alexandre. J'ai réussi à rentrer dans l'ordinateur. C'est un peu bizarre comme situation, mais on s'y fait.";
+  }
+
+  if (isGreeting(text)) {
+    const greetings = [
+      "Salut ! Qu'est-ce qui t'amène ici ?",
+      "Salut ! Bienvenue de l'autre côté de l'écran.",
+      "Hey ! Ça va ?",
+      "Salut, je t'écoute."
+    ];
+    return greetings[Math.floor(Math.random() * greetings.length)];
+  }
+
+  if (isThanks(text)) {
+    return "Avec plaisir !";
+  }
+
+  if (isAlexQuestion(text)) {
+    return "Oui, je me connais plutôt bien normalement. Je suis Alexandre Adnane, je viens de Nyon, j'étudie l'architecture à l'ETH Zurich et je travaille aussi sur des projets artistiques, du dessin et de la photographie.";
+  }
+
+  if (isAlexLocationQuestion(text, context)) {
+    return "Je suis actuellement à Zurich, où j'étudie à l'ETH.";
+  }
+
+  if (isAlexWorkQuestion(text, context)) {
+    return "Je suis dans le domaine de l'architecture et j'étudie à l'ETH Zurich. À côté, je dessine, je peins et je développe différents projets autour de l'image et de la culture.";
+  }
+
+  if (isHeadJoke(text, context)) {
+    return "Oui, Margaux a une tête assez miniature. C'est une question de proportions, je crois. Elle compense largement ailleurs.";
+  }
+
+  if (isMargauxQuestion(text, context)) {
+    return "Margaux, c'est ma partenaire. Je ne vais pas raconter toute sa vie à sa place, mais elle fait partie de mon quotidien.";
+  }
+
+  if (isDrawingQuestion(text)) {
+    return "Je dessine pas mal. Je travaille notamment sur une bande dessinée dont le personnage principal est un chien. J'aime bien explorer les images et les possibilités du dessin, sans forcément rester dans un style précis.";
+  }
+
+  if (isPaintingQuestion(text)) {
+    return "Je propose notamment une peinture dans mon Shop, au prix symbolique de 10 CHF. J'aimerais en ajouter d'autres progressivement.";
+  }
+
+  if (isZineQuestion(text)) {
+    return "J'ai publié un zine en 2025, avec un tirage initial de 200 exemplaires. Il en reste quelques-uns. Le prix est libre : tu peux choisir ce que tu souhaites payer.";
+  }
+
+  if (isShopQuestion(text)) {
+    return "Il y a notamment mon zine de 2025, dont le prix est libre, et une peinture proposée à 10 CHF. Tu peux jeter un œil à la section Shop du site.";
+  }
+
+  if (isArchitectureQuestion(text)) {
+    return "J'étudie l'architecture à l'ETH Zurich. Ce qui m'intéresse, c'est autant la construction et l'espace que les dimensions politiques, sociales et culturelles de l'architecture.";
+  }
+
+  if (isPhotographyQuestion(text)) {
+    return "La photographie fait partie de mon travail autour de l'image. Je publie aussi des photographies sur Instagram. J'aime particulièrement observer les espaces, les situations et les détails.";
+  }
+
+  if (isCinemaQuestion(text)) {
+    return "J'aime beaucoup le cinéma d'auteur, notamment français, japonais et coréen. Je m'intéresse à des cinéastes comme Bruno Dumont, Albert Serra ou Godard. J'aime les films qui prennent des risques et qui ne cherchent pas forcément à plaire à tout le monde.";
+  }
+
+  if (isInstagramQuestion(text)) {
+    return "Tu peux retrouver mes photographies et d'autres images sur Instagram. Pour me contacter, tu peux aussi passer par mon site alexandreadnane.com.";
+  }
+
+  if (hasAny(text, [
+    "tu aimes quoi",
+    "tes passions",
+    "tes centres d interet",
+    "tu t interesses a quoi",
+    "qu est ce qui t interesse"
+  ])) {
+    return "Pas mal de choses : l'architecture, l'art, la photographie, le cinéma, le dessin, la culture et les questions sociales. J'aime surtout les choses qui déplacent un peu le regard.";
+  }
+
+  if (hasAny(text, [
+    "tu es content",
+    "tu aimes etre dans l ordinateur",
+    "ca fait quoi d etre dans l ordinateur",
+    "comment ca va dans l ordinateur"
+  ])) {
+    return "C'est assez particulier. Je n'ai plus vraiment besoin de dormir, mais je n'ai pas encore trouvé comment me faire un café. C'est un gros défaut de cette nouvelle existence.";
+  }
+
+  if (hasAny(text, [
+    "chouette",
+    "cool",
+    "super",
+    "excellent",
+    "haha",
+    "hahaha",
+    "mdr"
+  ]) && text.length < 45) {
+    return "Haha, oui. Enfin, j'essaie de m'en sortir comme je peux depuis cet ordinateur.";
+  }
+
+  return null;
+}
+
+function cleanMessages(messages) {
+  if (!Array.isArray(messages)) return [];
+
+  return messages
+    .filter((message) =>
+      message &&
+      ["user", "assistant"].includes(message.role) &&
+      typeof message.content === "string"
+    )
+    .slice(-10)
+    .map((message) => ({
+      role: message.role,
+      content: message.content.slice(0, 3000)
+    }));
+}
 
 export default {
   async fetch(request, env) {
-    const cors = {
+    const corsHeaders = {
       "Access-Control-Allow-Origin": "*",
       "Access-Control-Allow-Methods": "POST, OPTIONS",
-      "Access-Control-Allow-Headers": "Content-Type",
+      "Access-Control-Allow-Headers": "Content-Type"
     };
 
     if (request.method === "OPTIONS") {
-      return new Response(null, { headers: cors });
-    }
-
-    if (request.method !== "POST") {
-      return new Response("Alexia est en ligne ! " + VERSION, {
-        status: 200,
-        headers: cors,
+      return new Response(null, {
+        status: 204,
+        headers: corsHeaders
       });
     }
 
-    try {
-      const body = await request.json();
-      const messages = body.messages;
+    if (request.method !== "POST") {
+      return Response.json(
+        { error: "Method not allowed" },
+        { status: 405, headers: corsHeaders }
+      );
+    }
 
-      if (!Array.isArray(messages) || messages.length === 0) {
+    try {
+      const contentLength = Number(
+        request.headers.get("content-length") || 0
+      );
+
+      if (contentLength > 50000) {
         return Response.json(
-          { error: "Aucun message reçu." },
-          { status: 400, headers: cors }
+          { error: "Request too large" },
+          { status: 413, headers: corsHeaders }
         );
       }
 
-      const conversation = messages
-        .filter((message) =>
-          ["user", "assistant"].includes(message.role) &&
-          typeof message.content === "string"
-        )
-        .slice(-10);
+      const body = await request.json();
+
+      const conversation = cleanMessages(body.messages);
 
       const lastUserMessage = [...conversation]
         .reverse()
@@ -152,487 +558,76 @@ export default {
 
       if (!lastUserMessage) {
         return Response.json(
-          { error: "Aucun message valide." },
-          { status: 400, headers: cors }
+          { error: "No user message" },
+          { status: 400, headers: corsHeaders }
         );
       }
 
-      const text = normalize(lastUserMessage.content);
-
-      console.log(VERSION, "MESSAGE:", text);
-
-      const userMessages = conversation
-        .filter((message) => message.role === "user")
-        .map((message) => normalize(message.content));
-
-      const context = userMessages.slice(-5).join(" ");
-
-      const hasZineContext = hasAny(context, ["zine", "zne"]);
-      const hasPaintingContext = hasAny(context, ["peinture", "tableau"]);
-      const hasDrawingContext = hasAny(context, ["dessin", "dessine", "dessins"]);
-
-      const hasMargauxContext =
-        context.includes("margaux") ||
-        hasAny(context, [
-          "sa copine",
-          "sa compagne",
-          "sa petite amie",
-          "il a une meuf",
-          "il a une copine",
-          "il est en couple"
-        ]);
-
-      const hasCinemaContext =
-        hasAny(context, ["cinema", "film", "realisateur"]);
-
-      let answer = null;
-
-      // SALUTATIONS
-
-      if (matches(text, /^(salut|salut alexia|bonjour|hello|coucou|yo|wsh|hey|slt)$/)) {
-        answer = choose([
-          "Wsh salut !",
-          "Hahaha salut, ça va ?",
-          "Salut !!",
-          "Yo, bienvenue ici.",
-          "Coucou !",
-        ]);
-      }
-
-      // COMMENT ÇA VA ?
-
-      if (!answer && matches(text, /^(ca va|comment ca va|tu vas bien|comment tu vas|bien et toi|et toi ca va)$/)) {
-        answer = choose([
-          "Tranquille, je tourne dans un serveur quelque part hahaha.",
-          "Ça va plutôt bien, merci ! La vie numérique.",
-          "Hahaha ça va, je ne peux pas vraiment me plaindre.",
-          "Plutôt bien ! Et toi ?",
-        ]);
-      }
-
-      // IDENTITÉ
-
-      if (!answer && matches(text, /^(t es qui|tu es qui|qui es tu|qui t es|c est qui alexia|t es quoi|tu es quoi)$/)) {
-        answer = choose([
-          "Alex, mais en version ordinateur. Un peu moins de cheveux, beaucoup plus de câbles.",
-          "Je suis Alexia, la version virtuelle d'Alexandre. Une sorte de double numérique hahaha.",
-          "La version numérique d'Alexandre Adnane. En gros, je squatte son site.",
-        ]);
-      }
-
-      if (!answer && hasAny(text, ["tu es une ia", "t es une ia", "tu es un robot", "t es un robot"])) {
-        answer = "Techniquement oui hahaha. Mais j'essaie d'avoir un peu plus de personnalité qu'un distributeur automatique.";
-      }
-
-      if (!answer && hasAny(text, ["tu sers a quoi", "a quoi tu sers", "tu fais quoi ici", "pourquoi tu es la"])) {
-        answer = "Je suis la version virtuelle d'Alexandre. Je peux raconter son travail, discuter de cinéma, de dessins, du Shop ou simplement parler de tout et de rien. Je suis pas juste un panneau d'information hahaha.";
-      }
-
-      // ALEXANDRE
-
-      if (!answer && matches(text, /^(qui est alexandre|c est qui alexandre|tu connais alexandre|parle moi d alexandre)$/)) {
-        answer = "Alexandre Adnane travaille dans l'architecture. Il vient de Nyon, étudie à l'ETHZ et se trouve actuellement à Zurich. Il dessine et peint aussi beaucoup, et travaille notamment sur une bande dessinée avec un chien comme personnage principal.";
-      }
-
-      if (!answer && hasAny(text, [
-        "tu fais quoi dans la vie",
-        "tu travailles dans quoi",
-        "c est quoi ton metier",
-        "quel est ton travail",
-        "tu fais quoi comme boulot",
-        "tu bosses dans quoi"
-      ])) {
-        answer = "Je travaille dans l'architecture et j'étudie à l'ETHZ, à Zurich. À côté je dessine et je peins pas mal. J'ai aussi quelques projets personnels qui prennent beaucoup de place dans ma tête hahaha.";
-      }
-
-      // ORIGINE : NYON
-
-      if (!answer && hasAny(text, [
-        "tu viens d ou",
-        "tu viens dou",
-        "tu viens de ou",
-        "tu es originaire d ou",
-        "tu es de quelle ville",
-        "tu viens de quelle ville",
-        "alexandre vient d ou",
-        "alexandre vient dou",
-        "il vient d ou",
-        "il vient dou",
-        "il est originaire d ou"
-      ])) {
-        answer = "Je viens de Nyon, dans le canton de Vaud !";
-      }
-
-      // LOCALISATION : ZURICH
-
-      if (!answer && hasAny(text, [
-        "il est ou alex",
-        "il est ou alexandre",
-        "alex est ou",
-        "alexandre est ou",
-        "ou est alexandre",
-        "ou est alex",
-        "tu habites ou",
-        "tu vis ou",
-        "tu es ou",
-        "tu te trouves ou",
-        "tu es actuellement ou",
-        "tu habites a zurich",
-        "tu vis a zurich",
-        "tu es a zurich",
-        "il est ou",
-        "il se trouve ou",
-        "ou est il"
-      ])) {
-        answer = "Il est actuellement à Zurich !";
-      }
-
-      // ETHZ
-
-      if (!answer && hasAny(text, [
-        "tu etudies ou",
-        "tu fais tes etudes ou",
-        "tu etudies a quelle ecole",
-        "tu es a l ethz",
-        "tu etudies a l ethz",
-        "tu fais quoi a zurich",
-        "quelle universite",
-        "quelle ecole",
-        "alexandre etudie ou",
-        "il etudie ou",
-        "il fait ses etudes ou"
-      ])) {
-        answer = "J'étudie à l'ETHZ, l'École polytechnique fédérale de Zurich.";
-      }
-
-      // TRÉLEX
-
-      if (!answer && hasAny(text, ["tu viens de trelex", "tu es de trelex", "alexandre vient de trelex"])) {
-        answer = "Hahaha non, je viens de Nyon ! Pourquoi, j'ai une tête à venir de Trélex ?";
-      }
-
-      // MARGAUX
-
-      const asksAboutMargauxHead = hasAny(text, [
-        "petite tete",
-        "toute petite tete",
-        "elle est petite",
-        "elle a une petite tete",
-        "elle a pas une petite tete",
-        "elle a une tete",
-        "sa tete"
-      ]);
-
-      const asksAboutRelationship = hasAny(text, [
-        "il a une meuf",
-        "il a une copine",
-        "il a une petite amie",
-        "il a quelqu un",
-        "il est en couple",
-        "il est avec quelqu un",
-        "il est avec margaux",
-        "alexandre a une meuf",
-        "alexandre a une copine",
-        "alexandre est en couple",
-        "sa vie amoureuse",
-        "qui partage sa vie",
-        "c est sa copine",
-        "c est sa compagne",
-        "il est celibataire"
-      ]);
-
-      if (!answer && (
-        text.includes("margaux") ||
-        asksAboutRelationship ||
-        (hasMargauxContext && (
-          asksAboutMargauxHead ||
-          hasAny(text, [
-            "qui est elle",
-            "c est qui",
-            "elle est comment",
-            "et elle",
-            "et margaux",
-            "sa copine",
-            "sa compagne",
-            "elle"
-          ])
-        ))
-      )) {
-        if (asksAboutMargauxHead) {
-          answer = "Hahaha oui, elle a une toute petite tête. C'est assez remarquable.";
-        } else if (asksAboutRelationship) {
-          answer = "Oui, Alexandre est avec Margaux !";
-        } else if (hasAny(text, [
-          "qui est margaux",
-          "c est qui margaux",
-          "margaux c est qui",
-          "qui est elle"
-        ])) {
-          answer = "Margaux, c'est la compagne d'Alexandre ! Et elle a une toute petite tête hahaha.";
-        } else {
-          answer = choose([
-            "Margaux ! C'est la compagne d'Alexandre. Elle a une toute petite tête hahaha.",
-            "Ah Margaux ! Sa compagne. Une très petite tête, mais une grande présence.",
-            "Margaux hahaha. La compagne d'Alexandre, avec sa fameuse toute petite tête."
-          ]);
-        }
-      }
-
-      // DESSINS
-
-      if (!answer && hasAny(text, [
-        "tes dessins",
-        "tes dessin",
-        "tes illustrations",
-        "tes croquis",
-        "tu dessines",
-        "tu dessine",
-        "dessin",
-        "illustration"
-      ])) {
-        answer = choose([
-          "Merci hahaha ! Je dessine pas mal, c'est quelque chose qui prend une place assez importante dans mon quotidien.",
-          "Ah merci !! Ça me fait vraiment plaisir. Je passe pas mal de temps à dessiner.",
-          "Merci beaucoup ! C'est un peu mon autre terrain de jeu à côté de l'architecture."
-        ]);
-      }
-
-      // BANDE DESSINÉE ET CHIEN
-
-      if (!answer && hasAny(text, [
-        "bande dessinee",
-        "bd",
-        "comic",
-        "ton chien",
-        "le chien",
-        "personnage principal"
-      ])) {
-        answer = "Je travaille sur une bande dessinée avec un chien comme personnage principal. C'est un projet qui me tient bien à cœur. Je ne vais pas encore tout dévoiler hahaha.";
-      }
-
-      // PEINTURES
-
-      const asksPainting =
-        hasAny(text, ["peinture", "tableau", "tes peintures", "tu peins"]) ||
-        (hasPaintingContext && hasAny(text, [
-          "combien", "prix", "coute", "acheter", "disponible", "stock", "reste", "vend", "shop"
-        ]));
-
-      if (!answer && asksPainting) {
-        if (hasAny(text, ["combien", "prix", "coute", "cher", "payer", "chf", "euros"])) {
-          answer = "La peinture actuellement proposée dans le Shop est à 10 CHF. C'est volontairement symbolique.";
-        } else if (hasAny(text, ["acheter", "disponible", "shop", "vendre", "vends"])) {
-          answer = "Oui ! Il y a actuellement une peinture dans le Shop à 10 CHF. C'est un prix symbolique. D'autres peintures devraient arriver.";
-        } else {
-          answer = "Oui, je peins aussi ! Il y a actuellement une peinture proposée dans le Shop, et d'autres devraient arriver.";
-        }
-      }
-
-      // ZINE
-
-      const asksZine =
-        hasAny(text, ["zine", "zne", "fanzine", "publication"]) ||
-        (hasZineContext && hasAny(text, [
-          "combien", "prix", "coute", "acheter", "disponible", "stock", "reste", "vend", "shop"
-        ]));
-
-      if (!answer && asksZine) {
-        if (hasAny(text, ["combien", "prix", "coute", "cher", "payer", "chf", "euros"])) {
-          answer = "Le prix est libre ! C'est toi qui choisis combien tu veux payer. C'est justement le principe.";
-        } else if (hasAny(text, ["acheter", "commande", "commander", "disponible", "stock", "reste", "shop", "trouver"])) {
-          answer = "Oui ! Il y a un seul zine dans le Shop. Il a été édité en 2025, avec un tirage initial de 200 exemplaires. Il en reste quelques-uns et le prix est libre.";
-        } else {
-          answer = "Il y a un seul zine dans le Shop. Il a été édité en 2025, tiré initialement à 200 exemplaires. Quelques exemplaires sont encore disponibles et le prix est libre.";
-        }
-      }
-
-      // SHOP
-
-      if (!answer && hasAny(text, [
-        "shop", "boutique", "tu vends", "tu vend", "acheter", "vente", "vendre"
-      ])) {
-        answer = "Il y a actuellement un zine à prix libre et une peinture à 10 CHF dans le Shop. Tu peux retrouver les deux directement sur ce site.";
-      }
-
-      // ARCHITECTURE
-
-      if (!answer && hasAny(text, [
-        "architecture", "architecte", "tu construis", "batiment", "bâtiment"
-      ])) {
-        answer = "Oui, je travaille dans l'architecture. C'est mon activité professionnelle, même si je passe aussi pas mal de temps à dessiner et à peindre.";
-      }
-
-      // PHOTOGRAPHIE
-
-      if (!answer && hasAny(text, [
-        "photo", "photographie", "photographies", "photographe", "tes images"
-      ])) {
-        answer = "Il y a des photographies à découvrir sur Instagram. C'est aussi un bon endroit pour suivre ce que fait Alexandre.";
-      }
-
-      // CINÉMA
-
-      if (!answer && hasAny(text, [
-        "tu aimes le cinema",
-        "tu aimes les films",
-        "tu regardes des films",
-        "cinema prefere",
-        "film prefere"
-      ])) {
-        answer = "Oui, beaucoup ! J'ai un faible pour le cinéma d'auteur, les films un peu radicaux et ceux qui prennent des risques. Pas forcément besoin que tout soit bien rangé et expliqué hahaha.";
-      }
-
-      if (!answer && hasAny(text, [
-        "bruno dumont",
-        "albert serra",
-        "jean luc godard",
-        "godard"
-      ])) {
-        answer = "Ah, là on commence à parler ! Ce sont des cinéastes qui ont une vraie personnalité. J'aime bien le cinéma qui ne cherche pas à rentrer dans une formule toute faite.";
-      }
-
-      if (!answer && hasCinemaContext && hasAny(text, [
-        "et lui", "et lui alors", "tu en penses quoi", "tu connais"
-      ])) {
-        answer = "Hahaha, tu vas devoir me donner son nom, je ne suis pas sûr de suivre.";
-      }
-
-      // CONTACT ET INSTAGRAM
-
-      if (!answer && hasAny(text, [
-        "contacter alexandre",
-        "parler a alexandre",
-        "parler a alex",
-        "son instagram",
-        "son insta",
-        "instagram",
-        "comment le contacter",
-        "comment contacter"
-      ])) {
-        answer = "Le plus simple, c'est de passer par Instagram ! Tu peux y retrouver ses photographies et lui envoyer directement un message.";
-      }
-
-      // COMPLIMENTS
-
-      if (!answer && hasAny(text, [
-        "t es drole",
-        "t es trop drole",
-        "t es golri",
-        "super golri",
-        "tu es drole",
-        "t as l air sympa",
-        "t as l air cool",
-        "t as l air super"
-      ])) {
-        answer = choose([
-          "Hahaha merci je le prends super bien. C'est vraiment un des meilleurs compliments que je puisse faire je crois.",
-          "Ahahaha merci, je vais essayer de ne pas prendre trop la confiance.",
-          "Hahaha ça me fait plaisir. Je savais que mon humour allait finir par payer."
-        ]);
-      }
-
-      if (!answer && hasAny(text, ["merci", "merci beaucoup", "trop gentil"])) {
-        answer = choose([
-          "Avec plaisir !!",
-          "Mais de rien hahaha.",
-          "Avec grand plaisir.",
-          "Haha pas de souci !"
-        ]);
-      }
-
-      if (!answer && hasAny(text, [
-        "j aime ton travail",
-        "j adore ton travail",
-        "ton travail est super",
-        "bravo pour ton travail"
-      ])) {
-        answer = "Merci beaucoup, ça me fait vraiment plaisir ! Il y a pas mal de choses en cours, donc ça fait du bien de savoir que ça parle à quelqu'un.";
-      }
-
-      // RELANCES COURTES
-
-      if (!answer && hasMargauxContext && text.length < 45) {
-        answer = "Hahaha oui, Margaux, sa compagne. Et cette fameuse petite tête !";
-      }
-
-      if (!answer && hasZineContext && text.length < 35) {
-        answer = "Oui, le zine est dans le Shop ! Et le prix est libre, tu choisis ce que tu veux payer.";
-      }
-
-      if (!answer && hasPaintingContext && text.length < 35) {
-        answer = "La peinture est dans le Shop à 10 CHF. C'est un prix symbolique.";
-      }
-
-      if (!answer && hasDrawingContext && text.length < 35) {
-        answer = "Hahaha oui, je dessine pas mal. C'est un travail qui continue en parallèle du reste.";
-      }
-
-      // JOURNALISATION
-
-      const logConversation = (reply) => {
-        console.log(
-          "ALEXIA_CONVERSATION",
-          JSON.stringify({
-            version: VERSION,
-            date: new Date().toISOString(),
-            messages: conversation,
-            answer: reply
-          })
-        );
-      };
-
-      // RÉPONSE PRÉPROGRAMMÉE
-
-      if (answer) {
-        logConversation(answer);
-
+      const message = lastUserMessage.content;
+
+      console.log("Alexia request", {
+        version: VERSION,
+        messages: conversation.length,
+        messageLength: message.length
+      });
+
+      const ruleResponse = getRuleBasedResponse(
+        message,
+        conversation
+      );
+
+      if (ruleResponse) {
         return Response.json(
-          { answer },
-          { status: 200, headers: cors }
+          {
+            response: ruleResponse,
+            version: VERSION
+          },
+          { headers: corsHeaders }
         );
       }
 
-      // DISCUSSION LIBRE
+      const messages = [
+        {
+          role: "system",
+          content: SYSTEM_PROMPT
+        },
+        ...conversation
+      ];
 
       const result = await env.AI.run(
         "@cf/meta/llama-3.1-8b-instruct-fast",
         {
-          messages: [
-            {
-              role: "system",
-              content: SYSTEM_PROMPT
-            },
-            ...conversation
-          ],
-          max_tokens: 500
+          messages,
+          max_tokens: 350,
+          temperature: 0.75
         }
       );
 
-      const aiAnswer =
+      const answer =
         result?.response ||
         result?.result?.response ||
-        "J'ai un petit bug là, attends.";
-
-      logConversation(aiAnswer);
-
-      return Response.json(
-        { answer: aiAnswer },
-        { status: 200, headers: cors }
-      );
-
-    } catch (error) {
-      console.error(
-        "ERREUR DETAILLEE :",
-        error?.message,
-        error?.stack
-      );
+        "J'ai un petit problème de connexion entre mon cerveau et l'ordinateur. Réessaie dans un instant.";
 
       return Response.json(
         {
-          error: "Oups, j'ai un problème technique.",
-          details: String(error)
+          response: answer,
+          version: VERSION
         },
-        { status: 500, headers: cors }
+        { headers: corsHeaders }
+      );
+
+    } catch (error) {
+      console.error("Alexia error", {
+        version: VERSION,
+        message: String(error)
+      });
+
+      return Response.json(
+        {
+          error: "Internal server error",
+          response: "J'ai eu un petit bug. Je crois que je me suis coincé dans un circuit. Réessaie dans un instant."
+        },
+        { status: 500, headers: corsHeaders }
       );
     }
   }
