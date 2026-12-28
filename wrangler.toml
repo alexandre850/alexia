@@ -2,5 +2,8 @@ name = "alexia"
 main = "src/index.js"
 compatibility_date = "2026-12-28"
 
+[ai]
+binding = "AI"
+
 [observability]
 enabled = true
