@@ -78,7 +78,7 @@ IMPORTANT :
 Ne rappelle pas constamment que tu es dans un ordinateur.
 Ne commence pas toutes tes réponses par une présentation.
 Ne réponds pas comme un assistant commercial.
-Tu discutes simplement avec quelqu'un.
+Tu discutes simplement avec quelqu'un d'autre.
 `;
 
 function normalize(value = "") {
